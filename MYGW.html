@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gun Hat - Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFD700 0%, #90EE90 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInDown 1s ease;
+            margin-bottom: 30px;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .banner {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.4), rgba(144,238,144,0.4));
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: rgba(51, 51, 51, 0.6);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: -60px;
+            z-index: 1;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .banner-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            z-index: 3;
+            padding-top: 60px;
+        }
+
+        .gif-left {
+            position: absolute;
+            left: -30px;
+            top: 60%;
+            transform: translateY(-50%);
+        }
+
+        .gif-right {
+            position: absolute;
+            right: -30px;
+            top: 60%;
+            transform: translateY(-50%);
+        }
+
+        .template-gif img {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(144,238,144,0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gif-left .template-gif { animation-delay: 0s; }
+        .gif-right .template-gif { animation-delay: 0.6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .profile-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            position: relative;
+            z-index: 4;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            margin-top: 120px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .biodata-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            color: #333;
+        }
+
+        .biodata-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .value {
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: translateX(10px);
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .youtube { background: linear-gradient(135deg, #FF0000, #CC0000); }
+        .instagram { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .discord { background: linear-gradient(135deg, #7289DA, #5865F2); }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .gallery-header h2 {
+            margin: 0;
+        }
+
+        .expand-all-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            cursor: pointer;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .expand-all-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+        }
+
+        .gallery-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .gallery {
+            display: flex;
+            transition: transform 0.3s ease-out;
+            gap: 15px;
+            padding: 10px 0;
+        }
+
+        .gallery-item {
+            min-width: 120px;
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.08);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #333;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        .carousel-indicators {
+            text-align: center;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(51, 51, 51, 0.3);
+        }
+
+        .indicator.active {
+            background: rgba(51, 51, 51, 0.7);
+            width: 28px;
+            border-radius: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow: auto;
+            position: relative;
+            animation: modalOpen 0.3s ease;
+        }
+
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #333;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .expanded-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .expanded-gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.1);
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .expanded-gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .expanded-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.7;
+            color: #333;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                min-width: 100px;
+                width: 100px;
+                height: 100px;
+            }
+
+            .carousel-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .profile-img {
+                width: 160px;
+                height: 160px;
+            }
+
+            .expanded-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-wrapper">
+                <div class="banner">
+                    <img src="banner.png" alt="Banner" width="690px">
+                    <div class="banner-text">
+                        🎨 Banner Template 16:9 🎮
+                    </div>
+                </div>
+
+                <div class="profile-container">
+                    <div class="gif-left">
+                        <div class="template-gif"><img src="undertale_yellow_clover_dance.gif" alt="GIF 1"></div>
+                    </div>
+
+                    <div class="profile-center">
+                        <img src="gunhatpfphalloween.jpg" alt="Gun Hat Profile" class="profile-img">
+                    </div>
+
+                    <div class="gif-right">
+                        <div class="template-gif"><img src="clovuhemote.gif" alt="GIF 2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h1>Gun Hat</h1>
+            <p class="tagline">Content Creator | Gamer | Digital Artist</p>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <h2>Biodata</h2>
+                <div class="biodata-item">
+                    <span class="label">Nama:</span>
+                    <span class="value">Gun Hat</span>
+                </div>
+                <div class="biodata-item">
+                    <span class="label">Stat:</span>
+                    <span class="value">67 ATK 69 DEF</span>
+                </div>
+                <div class="biodata-item">
+                    <span class="label">Ability:</span>
+                    <span class="value">Drawing, Animating, Gaming</span>
+                </div>
+                <div class="biodata-item">
+                    <span class="label">Like:</span>
+                    <span class="value">Games, Drawing, Jokes, Chara</span>
+                </div>
+                <div class="biodata-item">
+                    <span class="label">Dont Like:</span>
+                    <span class="value">Animating (its hard), pesimism person</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Social Media</h2>
+                <div class="social-links">
+                    <a href="https://youtube.com/@gun-hat?si=CV5ZoazJXPedU02v" target="_blank" class="social-btn">
+                        <span class="social-icon youtube">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </span>
+                        <div>
+                            <strong>YouTube</strong><br>
+                            <small>@gun-hat</small>
+                        </div>
+                    </a>
+                    <a href="https://instagram.com/gun_hat?igsh=bzUxZ3doa2M4djJv" target="_blank" class="social-btn">
+                        <span class="social-icon instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.015-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/></svg>
+                        </span>
+                        <div>
+                            <strong>Instagram</strong><br>
+                            <small>@gun_hat</small>
+                        </div>
+                    </a>
+                    <a href="https://discord.gg/kA6UkFtcGK" target="_blank" class="social-btn">
+                        <span class="social-icon discord">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.492c-1.53-.742-3.155-1.288-4.848-1.6a.06.06 0 0 0-.063.031c-.21.375-.444.865-.607 1.25-1.836-.275-3.66-.275-5.474 0-.163-.39-.398-.875-.61-1.25a.061.061 0 0 0-.063-.03c-1.692.312-3.317.859-4.849 1.6a.06.06 0 0 0-.03.052c-.687 10.285 4.875 19.16 10.983 19.16a.06.06 0 0 0 .032-.006c1.804-.25 3.542-.815 5.15-1.764a.06.06 0 0 0 .025-.067c-.396-1.15-.579-2.366-.579-3.606 0-.055.045-.1.1-.1h.007c1.204 0 2.389.094 3.54.402.056.016.099.066.099.122v1.6c0 1.974-1.287 3.688-3.022 4.326-.048.024-.078.068-.078.118 0 .042.024.08.063.098.61.34 1.184.688 1.722 1.05a.06.06 0 0 1-.017.108c-1.077.604-2.21 1.09-3.372 1.429a.06.06 0 0 1-.07-.032z"/></svg>
+                        </span>
+                        <div>
+                            <strong>Discord Server</strong><br>
+                            <small>Join Community</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="gallery-header">
+                <h2>Gallery</h2>
+                <button class="expand-all-btn" id="expandBtn">Lihat Semua (20)</button>
+            </div>
+            <div class="gallery-container" style="position: relative;">
+                <div class="gallery" id="gallery"></div>
+                <button class="carousel-btn prev" id="prevBtn">❮</button>
+                <button class="carousel-btn next" id="nextBtn">❯</button>
+            </div>
+            <div class="carousel-indicators" id="indicators"></div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Gun Hat. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="expandModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">✕</button>
+            <h2 style="color: #333; margin-bottom: 30px;">Semua Artwork</h2>
+            <div class="expanded-gallery" id="expandedGallery"></div>
+        </div>
+    </div>
+
+    <script>
+        const galleryImages = [
+            'copow1.png',
+            'copow2.png',
+            'copow3.png',
+            'copow4.png',
+            'copow5.png',
+            'clovuh.png',
+            'CHARA.png',
+            'copow6.png',
+            'copow7.png',
+            'copow8.png',
+            'copow9.png',
+            'copow10.png',
+            'copow11.png',
+            'copow12.png',
+            'copow13.png',
+            'copow14.png',
+            'copow15.png',
+            'copow16.png',
+            'copow17.png',
+            'copow18.jpg'
+        ];
+
+        function createGalleryItem(imageUrl) {
+            const img = document.createElement('img');
+            img.src = imageUrl;
+            img.alt = 'Artwork';
+            return img;
+        }
+
+        const gallery = document.getElementById('gallery');
+        const indicators = document.getElementById('indicators');
+        const expandedGallery = document.getElementById('expandedGallery');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const expandBtn = document.getElementById('expandBtn');
+        const expandModal = document.getElementById('expandModal');
+        const closeModal = document.getElementById('closeModal');
+
+        let currentIndex = 0;
+        const totalItems = galleryImages.length;
+        const itemsPerView = 6;
+        let isTransitioning = false;
+
+        for (let i = 0; i < totalItems; i++) {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            item.appendChild(createGalleryItem(galleryImages[i]));
+            item.addEventListener('click', () => {
+                expandModal.classList.add('active');
+                updateExpandedGallery();
+            });
+            gallery.appendChild(item);
+        }
+
+        const indicatorCount = Math.ceil(totalItems / itemsPerView);
+        for (let i = 0; i < indicatorCount; i++) {
+            const ind = document.createElement('div');
+            ind.className = i === 0 ? 'indicator active' : 'indicator';
+            ind.dataset.index = i;
+            ind.addEventListener('click', () => {
+                currentIndex = i * itemsPerView;
+                updateGallery();
+            });
+            indicators.appendChild(ind);
+        }
+
+        function updateExpandedGallery() {
+            expandedGallery.innerHTML = '';
+            for (let i = 0; i < totalItems; i++) {
+                const item = document.createElement('div');
+                item.className = 'expanded-gallery-item';
+                item.appendChild(createGalleryItem(galleryImages[i]));
+                expandedGallery.appendChild(item);
+            }
+        }
+
+        function updateGallery() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            const offset = -currentIndex * (120 + 15);
+            gallery.style.transform = `translateX(${offset}px)`;
+
+            const indicatorIndex = Math.floor(currentIndex / itemsPerView);
+            document.querySelectorAll('.indicator').forEach((ind, idx) => {
+                ind.classList.toggle('active', idx === indicatorIndex);
+            });
+
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 300);
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = Math.max(0, currentIndex - 1);
+            updateGallery();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = Math.min(totalItems - itemsPerView, currentIndex + 1);
+            updateGallery();
+        });
+
+        expandBtn.addEventListener('click', () => {
+            expandModal.classList.add('active');
+            updateExpandedGallery();
+        });
+
+        closeModal.addEventListener('click', () => {
+            expandModal.classList.remove('active');
+        });
+
+        expandModal.addEventListener('click', (e) => {
+            if (e.target === expandModal) {
+                expandModal.classList.remove('active');
+            }
+        });
+
+        let currentExpandIndex = 0;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevBtn.click();
+            if (e.key === 'ArrowRight') nextBtn.click();
+            if (e.key === 'Escape') expandModal.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
